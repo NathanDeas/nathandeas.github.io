@@ -1,19 +1,107 @@
+/* ============================================================
+   CSS UNITS CHEAT SHEET
+   ------------------------------------------------------------
+   rem   Font sizes, padding, margin, gap. Scales with the
+         user's browser font setting (1rem = 16px by default).
+   em    Spacing that should grow with THIS element's own font
+         size (e.g. button padding, icon size next to text).
+   %     Widths relative to the parent (e.g. width: 50%).
+   px    Borders, outlines, shadows, small fixed details
+         that shouldn't scale (e.g. border: 2px).
+   vw/vh Full-screen sizing (e.g. min-height: 100vh).
+         Avoid width: 100vw (it ignores the scrollbar and overflows).
+   dvh   Like vh but correct on phones where the address bar
+         shows/hides (e.g. min-height: 100dvh).
+   ch    Line length for readable text (e.g. max-width: 65ch).
+   fr    Grid columns (e.g. grid-template-columns: 1fr 2fr).
+   unitless  line-height (e.g. line-height: 1.5).
+
+   Responsive sizing helpers:
+   clamp(min, preferred, max)  e.g. font-size: clamp(2rem, 5vw, 3.5rem)
+   min() / max()               e.g. width: min(100%, 1100px)
+   ============================================================ */
+
 @view-transition {
     navigation: auto;
 }
-body {
-    background: radial-gradient(circle at center,#000D6B80 , transparent),
-    radial-gradient(ellipse at top,#9C19E0 , transparent),
-    #1E3163;
-    background-attachment: fixed;
-    color: white;
+:root {
+    --color-bg-center: #000D6B80;
+    --color-bg-base: #1E3163;
+    --color-glow-top: #9C19E0;
+    --color-text: #FBF9F1;
+    --color-underline-active: #FBF9F1;
+    --color-underline-hover: #fbf9f1a1;
+    --tile-bg-color-one: #00000068;
+    --blur-value: 5px;
 }
-
-body a 
+/** Remove Default styling **/
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+a 
 {
     text-decoration: none;
     color: inherit;
 }
-body a:hover {
-    cursor: pointer;
+
+body {
+    background: radial-gradient(circle at center, var(--color-bg-center) , transparent),
+    radial-gradient(ellipse at top, var(--color-glow-top) , transparent),
+    var(--color-bg-base);
+    background-attachment: fixed;
+    color: var(--color-text);
+}
+
+header{
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    background-color: var(--tile-bg-color-one);
+    backdrop-filter: blur(var(--blur-value));
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+.nav-links a:hover, 
+.nav-links a:focus-visible {
+    text-decoration: underline var(--color-underline-hover);
+    text-underline-offset: .5rem;
+}
+
+.nav-links a[aria-current="page"] {
+    text-decoration: underline var(--color-underline-active);
+    text-underline-offset: .5rem;
+}
+
+.site-name {
+    font-size: 1.5rem;
+}
+
+
+/** Adapt header for larger screens **/
+@media (min-width: 48em) { 
+  header {
+    flex-direction: row;
+    justify-content: space-between;
+    padding-right: 2rem;
+    padding-left: 2rem;
+  }
+  .nav-links {
+    font-size: 1.5rem;
+  }
+  .site-name {
+    font-size: 2rem;
+  }
 }

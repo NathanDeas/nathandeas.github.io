@@ -1,26 +1,222 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nathan Deas | My Projects</title>
-    <link rel="stylesheet" href="CSS/main.css">
-    <link rel="stylesheet" href="CSS/projects.css">
-    <link rel="shortcut icon" type="image/png" href="Images/favicon.png">
-    <link rel="apple-touch-icon" href="Images/favicon.png">
-</head>
-<body>
-    <header>
-        <a href="index.html" class="site-name">Nathan Deas</a>
-        <nav>
-            <ul class="nav-links">
-                <li><a href="projects.html" aria-current="page">Projects</a></li>
-                <li><a href="skills.html">Skills</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="Images/Nathan_Deas_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
-            </ul>
-        </nav>
-    </header>
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-</body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Nathan Deas | My Projects</title>
+        <meta
+            name="description"
+            content="Projects by Nathan Deas, a full-stack developer: Haul Points (React + ASP.NET Core), a React website redesign, a Django hackathon app, and more."
+        />
+        <link rel="stylesheet" href="CSS/main.css" />
+        <link rel="stylesheet" href="CSS/projects.css" />
+        <link rel="shortcut icon" type="image/png" href="Images/favicon.png" />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+        />
+        <link rel="apple-touch-icon" href="Images/favicon.png" />
+    </head>
+    <body>
+        <header>
+            <a href="index.html" class="site-name">Nathan Deas</a>
+            <nav>
+                <ul class="nav-links">
+                    <li>
+                        <a href="projects.html" aria-current="page">Projects</a>
+                    </li>
+                    <li><a href="skills.html">Skills</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li>
+                        <a
+                            href="Images/Nathan_Deas_Resume.pdf"
+                            target="_blank"
+                            rel="noopener"
+                            >Resume</a
+                        >
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <h1>My Projects</h1>
+            <p>
+                Welcome to my project page. Take a look at a few of my current
+                and previous projects. Each project links to its source code on
+                GitHub.
+            </p>
+
+            <section class="project-card">
+                <h2>Full-Stack App - Haul Points</h2>
+                <img
+                    alt="Haul Points Webapp homepage"
+                    src="Images/Haul_Points.webp"
+                    width="200"
+                />
+                <p>
+                    A full-stack platform I'm currently building that lets
+                    drivers track their progress, monitor earned incentives, and
+                    view available rewards in real time. It expands on the
+                    driver incentive app my team built in college, rebuilt from
+                    the ground up with a React frontend, an ASP.NET Core
+                    backend, and a SQLite database. Next up: designing the
+                    driver dashboard.
+                </p>
+                <ul class="techstack">
+                    <li>React</li>
+                    <li>C#</li>
+                    <li>ASP.NET Core</li>
+                    <li>SQLite</li>
+                </ul>
+                <div class="project-links">
+                    <a
+                        href="https://github.com/NathanDeas/HaulPoints"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Open GitHub Repo for Haul Points"
+                        ><i class="fa fa-github" aria-hidden="true"></i>Open
+                        GitHub Repo</a
+                    >
+                </div>
+            </section>
+
+            <section class="project-card">
+                <h2>Redesign - Deas Guyz Website</h2>
+                <img
+                    alt="Deas Guyz homepage"
+                    src="Images/Deas_Guyz.webp"
+                    width="200"
+                />
+                <p>
+                    Rebuilt a band's static website as a modern, responsive
+                    React app with a modular component structure that's easy to
+                    maintain and extend. I integrated an email service so
+                    visitors can join the mailing list, book the band, and send
+                    inquiries through organized forms.
+                </p>
+                <ul class="techstack">
+                    <li>React</li>
+                </ul>
+                <div class="project-links">
+                    <a
+                        href="https://github.com/NathanDeas/React_Deas_Guyz_Website"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Open GitHub Repo for Deas Guyz Website Redesign"
+                        ><i class="fa fa-github" aria-hidden="true"></i>Open
+                        GitHub Repo</a
+                    >
+                    <a
+                        href="https://dgredesign.netlify.app/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Visit Page for the Deas Guyz website"
+                        ><i class="fa fa-external-link" aria-hidden="true"></i
+                        >Visit Page</a
+                    >
+                </div>
+            </section>
+
+            <section class="project-card">
+                <h2>Hackathon Project - SumSports</h2>
+                <img
+                    alt="Hackathon Project homepage"
+                    src="Images/Hackathon_Project.webp"
+                    width="200"
+                />
+                <p>
+                    Built in a 24-hour hackathon, SumSports scrapes sports data
+                    and uses the OpenAI API to generate summaries of sports
+                    statistics. I deliberately chose technologies I hadn't used
+                    before, learning Django and BeautifulSoup on the fly to
+                    finish a working prototype by the deadline.
+                </p>
+                <ul class="techstack">
+                    <li>Django</li>
+                    <li>Python</li>
+                    <li>BeautifulSoup</li>
+                    <li>OpenAI API</li>
+                </ul>
+                <div class="project-links">
+                    <a
+                        href="https://github.com/NathanDeas/Hackathon_Project"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Open GitHub Repo for SumSports"
+                        ><i class="fa fa-github" aria-hidden="true"></i>Open
+                        GitHub Repo</a
+                    >
+                </div>
+            </section>
+
+            <section class="project-card">
+                <h2>School Project - Driver Incentive Webapp</h2>
+                <img
+                    alt="Driver incentive webpage homepage"
+                    src="Images/class_proj.webp"
+                    width="200"
+                />
+                <p>
+                    Worked on a team of four over a semester to build an
+                    incentive platform for truck drivers, following Agile
+                    practices with Trello, Azure DevOps, and user stories. I
+                    focused on the frontend and MySQL database design, including
+                    multi-user views with role-based access. The app was
+                    deployed on AWS using EC2 and RDS.
+                </p>
+                <ul class="techstack">
+                    <li>PHP</li>
+                    <li>MySQL</li>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                    <li>AWS</li>
+                    <li>iTunes API</li>
+                </ul>
+                <div class="project-links">
+                    <a
+                        href="https://github.com/NathanDeas/Team-25-Driver-Incentive-Project"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Open GitHub Repo for School Driver Incentive Webapp"
+                        ><i class="fa fa-github" aria-hidden="true"></i>Open
+                        GitHub Repo</a
+                    >
+                </div>
+            </section>
+
+            <section class="project-card">
+                <h2>Unity Game - 2D Platformer</h2>
+                <img
+                    alt="Unity Platform Logo"
+                    src="Images/unity.png"
+                    width="200"
+                />
+                <p>
+                    Developed a simple 2D platformer in Unity as a personal
+                    challenge to explore game development and strengthen my C#
+                    skills. The game includes core mechanics like jumping,
+                    collisions, and physics-based movement, with a custom
+                    double-jump feature added beyond the tutorial baseline. This
+                    project helped me build confidence in reading documentation,
+                    debugging in a new environment, and working within Unity’s
+                    component-based architecture.
+                </p>
+                <ul class="techstack">
+                    <li>Unity</li>
+                    <li>C#</li>
+                </ul>
+                <div class="project-links">
+                    <a
+                        href="https://github.com/NathanDeas/Unity_Game_Scripts"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Open GitHub Repo for Unity Platformer Game"
+                        ><i class="fa fa-github" aria-hidden="true"></i>Open
+                        GitHub Repo</a
+                    >
+                </div>
+            </section>
+        </main>
+    </body>
 </html>

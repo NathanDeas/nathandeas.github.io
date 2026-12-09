@@ -22,25 +22,23 @@
    ============================================================ */
 
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
+    @view-transition {
+        navigation: auto;
+    }
 }
 :root {
     /* Background */
-    --color-bg:             #1E3163; /*base background color*/
-    --color-bg-glow-center: #000D6B80; 
-    --color-bg-glow-top:    #9C19E0;   
+    --color-bg: #1e3163; /*base background color*/
+    --color-bg-glow-center: #000d6b80;
+    --color-bg-glow-top: #9c19e0;
 
-    --color-text:           #FBF9F1;
-    --color-text-muted:     #FBF9F1BF;
+    --color-text: #fbf9f1;
+    --color-text-muted: #fbf9f1bf;
 
-    --color-surface:        #00000066; 
+    --color-surface: #00000066;
 
-    --color-accent:       #9C19E0;
+    --color-accent: #9c19e0;
     /* --color-accent-hover: #B44CF0; */
-
-    
 
     --blur-value: 5px;
 }
@@ -52,21 +50,26 @@
     padding: 0;
     box-sizing: border-box;
 }
-a 
-{
+a {
     text-decoration: none;
     color: inherit;
 }
 
 body {
-    background: radial-gradient(circle at center, var(--color-bg-glow-center) , transparent),
-    radial-gradient(ellipse at top, var(--color-bg-glow-top) , transparent),
-    var(--color-bg);
+    font-family: "Recursive", sans-serif;
+    background:
+        radial-gradient(
+            circle at center,
+            var(--color-bg-glow-center),
+            transparent
+        ),
+        radial-gradient(ellipse at top, var(--color-bg-glow-top), transparent),
+        var(--color-bg);
     background-attachment: fixed;
     color: var(--color-text);
 }
 
-header{
+header {
     display: flex;
     flex-direction: column;
     padding: 1rem;
@@ -77,7 +80,9 @@ header{
     margin-bottom: 2rem;
 }
 main {
-    padding: 1rem
+    padding: 1rem;
+    max-width: 80rem;
+    margin-inline: auto;
 }
 
 .nav-links {
@@ -87,34 +92,36 @@ main {
     justify-content: center;
     gap: 2rem;
 }
-.nav-links a:hover, 
+.nav-links a:hover,
 .nav-links a:focus-visible {
     text-decoration: underline var(--color-text-muted);
-    text-underline-offset: .5rem;
+    text-underline-offset: 0.5rem;
 }
 
 .nav-links a[aria-current="page"] {
     text-decoration: underline var(--color-text);
-    text-underline-offset: .5rem;
+    text-underline-offset: 0.5rem;
 }
 
 .site-name {
     font-size: 1.5rem;
 }
 
-
 /** Adapt header for larger screens **/
-@media (min-width: 48em) { 
-  header {
-    flex-direction: row;
-    justify-content: space-between;
-    padding-right: 2rem;
-    padding-left: 2rem;
-  }
-  .nav-links {
-    font-size: 1.5rem;
-  }
-  .site-name {
-    font-size: 2rem;
-  }
+@media (min-width: 48em) {
+    html {
+        font-size: 112.5%;
+    }
+    header {
+        flex-direction: row;
+        justify-content: space-between;
+        padding-right: 2rem;
+        padding-left: 2rem;
+    }
+    .nav-links {
+        font-size: 1.5rem;
+    }
+    .site-name {
+        font-size: 2rem;
+    }
 }

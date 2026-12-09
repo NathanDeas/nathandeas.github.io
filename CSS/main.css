@@ -41,6 +41,19 @@
     /* --color-accent-hover: #B44CF0; */
 
     --blur-value: 5px;
+
+    --radius-card: 10px;
+    --radius-pill: 999px;
+
+    --cta-button-muted: color-mix(in srgb, var(--color-accent) 50%, transparent);
+
+    --transition-fast: 0.3s ease;
+
+    --shadow-glow: 0 0 20px 3px
+        color-mix(in srgb, var(--color-bg-glow-top) 30%, transparent);
+
+    --shadow-glow-strong: 0 0 20px 3px
+        color-mix(in srgb, var(--color-bg-glow-top) 70%, transparent);
 }
 /** Remove Default styling **/
 *,
@@ -53,6 +66,20 @@
 a {
     text-decoration: none;
     color: inherit;
+}
+
+.card {
+    background-color: var(--color-surface);
+    padding: 1rem;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-glow);
+    transition:
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow-strong);
 }
 
 body {

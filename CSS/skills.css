@@ -14,33 +14,18 @@
     max-width: 70rem;
     margin-inline: auto;
 }
-.skills-card {
-    background-color: var(--color-surface);
-    padding: 1rem;
-    box-shadow: 0 0 20px 3px
-        color-mix(in srgb, var(--color-bg-glow-top) 30%, transparent);
-    border-radius: 10px;
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
-}
 
-.skills-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 20px 3px
-        color-mix(in srgb, var(--color-bg-glow-top) 70%, transparent);
-}
 .skills-card-cta {
     display: flex;
     flex-direction: column;
 }
 
 .skills-card-cta a {
-    background-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
+    background-color: var(--cta-button-muted);
     width: fit-content;
     padding: 0.5em 1em;
     margin-inline: auto;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     transition:
         transform 0.3s ease,
         background-color 0.3s ease;
@@ -68,11 +53,11 @@
     list-style: none;
     padding: 0.3em 0.8em; /* em: scales with the tag's own text */
     border: 1px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     transition: background-color 0.25s ease;
 }
 .skills-card .techstack li:hover {
-    background-color: color-mix(in srgb, var(--color-accent) 25%, transparent);
+    background-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
 }
 
 @media (min-width: 48rem) {

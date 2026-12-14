@@ -1,0 +1,119 @@
+/* ---------- Page intro ---------- */
+.projects-page h1,
+.projects-page > p {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+/* ---------- Project card ---------- */
+.project-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Card contents (in visual order) */
+.project-card img {
+    grid-area: image;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin: -1rem -1rem 0;
+    width: calc(100% + 2rem);
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    mask-image: linear-gradient(to bottom, black 70%, transparent 95%);
+}
+.project-card h2 {
+    grid-area: title;
+    margin-top: -1rem;
+    text-align: center;
+}
+.project-card p {
+    grid-area: description;
+    max-width: 65ch;
+}
+
+/* ---------- Tech stack pills ---------- */
+.techstack {
+    grid-area: techstack;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5em;
+    list-style: none;
+    border-bottom: solid var(--color-accent) 1.5px;
+    padding-bottom: 1rem;
+}
+.techstack li {
+    padding: 0.3em 0.8em;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
+    border-radius: var(--radius-pill);
+    transition: background-color var(--transition-fast);
+}
+.techstack li:hover {
+    background-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+/* ---------- Project links (buttons) ---------- */
+.project-links {
+    grid-area: cta;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.project-links a {
+    background-color: var(--cta-button-muted);
+    padding: 0.75em 1em;
+    border-radius: var(--radius-pill);
+    display: flex;
+    gap: 0.5rem;
+    transition: background-color var(--transition-fast);
+}
+.project-links a:hover,
+.project-links a:focus-visible {
+    background-color: var(--color-accent);
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 65rem) {
+    /* ~768px and up */
+    .project-card {
+        display: grid;
+        gap: 2rem;
+    }
+    .project-card:nth-child(odd) {
+        grid-template-columns: minmax(0, 1.25fr) 1fr;
+        grid-template-areas:
+            "image title"
+            "image description"
+            "image techstack"
+            "image cta";
+    }
+    .project-card:nth-child(even) {
+        grid-template-columns: 1fr minmax(0, 1.25fr);
+        grid-template-areas:
+            "title image"
+            "description image"
+            "techstack image"
+            "cta image";
+    }
+    .project-links {
+        justify-content: center;
+    }
+    .project-card h2 {
+        margin: 0;
+    }
+    .project-card img {
+        height: calc(100% + 2rem);
+        margin-bottom: -1rem;
+        border-radius: 10px;
+        object-position: left;
+    }
+    .project-card:nth-child(odd) img {
+        mask-image: linear-gradient(to right, black 70%, transparent 95%);
+    }
+    .project-card:nth-child(even) img {
+        mask-image: linear-gradient(to left, black 70%, transparent 95%);
+    }
+}

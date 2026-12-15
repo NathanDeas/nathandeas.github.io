@@ -13,9 +13,8 @@ document.addEventListener("DOMContentLoaded", () => {
         var where = Math.random() * 100;
         newBlock.style.left = `${where}vw`;
 
-        var delay = Math.random() * 5;
-        var duration = Math.floor(Math.random() * (20 - 8 + 1)) + 8;
-        // animation: falling-down 5s ease-in-out infinite;
-        newBlock.style.animation = `falling-down ${duration}s ease-in-out  ${delay}s Infinite`;
+        var delay = Math.floor(Math.random() * (10 - -5 + 1)) + -5;
+        var duration = Math.floor(Math.random() * (25 - 15 + 1)) + 15;
+        newBlock.style.animation = `falling-down ${duration}s linear  ${delay}s infinite`;
     }
 });

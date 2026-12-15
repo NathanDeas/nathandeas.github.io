@@ -88,6 +88,7 @@ a {
     transition:
         transform var(--transition-fast),
         box-shadow var(--transition-fast);
+    backdrop-filter: blur(20px);
 }
 .card:hover {
     transform: translateY(-2px);
@@ -152,29 +153,43 @@ main {
 .site-name {
     font-size: 1.5rem;
 }
-
-#background-container {
-    overflow: hidden;
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-}
-.background-box {
-    background-color: var(--color-surface);
-    position: absolute;
-    top: 0;
-    visibility: hidden;
-    /* animation: falling-down 5s ease-in-out infinite; */
-    pointer-events: none;
-}
-@keyframes falling-down {
-    from {
-        visibility: visible;
-        opacity: 0;
+@media (prefers-reduced-motion: no-preference) {
+    #background-container {
+        overflow: hidden;
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        animation: fade-in 3s linear;
     }
-    to {
-        opacity: 1;
-        transform: translateY(100vh);
+    /* improves effect of negative delay */
+    @keyframes fade-in {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+    .background-box {
+        background-color: var(--color-surface);
+        position: absolute;
+        visibility: hidden;
+        pointer-events: none;
+    }
+    @keyframes falling-down {
+        0% {
+            visibility: visible;
+            opacity: 0;
+            rotate: 0deg;
+        }
+        50% {
+            opacity: 1;
+        }
+        100% {
+            translate: 0 100vh;
+            opacity: 0;
+            rotate: 180deg;
+        }
     }
 }
 

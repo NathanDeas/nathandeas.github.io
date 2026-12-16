@@ -29,6 +29,7 @@
 :root {
     /* Background */
     --color-bg: #1e3163; /*base background color*/
+    --phone-bar: #202f66; /*for iphone adress bar*/
     --color-bg-glow-center: #000d6b80;
     --color-bg-glow-top: #9c19e0;
 
@@ -70,6 +71,9 @@
 a {
     text-decoration: none;
     color: inherit;
+}
+html {
+    background-color: var(--phone-bar);
 }
 
 .cards-container {

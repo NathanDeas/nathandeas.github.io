@@ -46,6 +46,7 @@
     border: 1px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
     border-radius: var(--radius-pill);
     transition: background-color var(--transition-fast);
+    text-align: center;
 }
 .skills-card .techstack li:hover {
     background-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
